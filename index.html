@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavyMart - Store Management</title>
+  <!-- Google Fonts: Inter & Spline Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NavyMart</span>
+          <span class="brand-sub">for seller</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Products</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <span>Orders</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="user-profile">
+          <span class="status-dot"></span>
+          <span class="user-label">user</span>
+          <div class="user-avatar">U</div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">STORE MANAGEMENT</p>
+            <h1 class="page-title">Products</h1>
+            <p class="page-subtitle">Manage your catalog and keep your inventory up to date.</p>
+          </div>
+          <button id="openAddModalBtn" class="btn-primary">+ Add Product</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search products..." />
+          </div>
+          <span id="productCount" class="product-count">4 products</span>
+        </div>
+
+        <!-- Product Grid -->
+        <section id="productGrid" class="product-grid"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add Product -->
+  <div id="addModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">NEW INVENTORY</p>
+          <h2 class="modal-title">Add product</h2>
+        </div>
+        <button class="modal-close" data-close="addModal">&times;</button>
+      </div>
+
+      <form id="addProductForm" class="modal-form">
+        <div class="form-group">
+          <label for="addName">Product name</label>
+          <input type="text" id="addName" placeholder="e.g. Wireless Earbuds" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addPrice">Price (USD)</label>
+            <input type="number" step="0.01" id="addPrice" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="addCategory">Category</label>
+            <select id="addCategory">
+              <option value="electronics">electronics</option>
+              <option value="men's clothing">men's clothing</option>
+              <option value="women's clothing">women's clothing</option>
+              <option value="jewelery">jewelery</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="addImage">Image URL</label>
+          <input type="text" id="addImage" placeholder="https://..." />
+        </div>
+
+        <div class="form-group">
+          <label for="addDesc">Description</label>
+          <textarea id="addDesc" rows="3" placeholder="Describe this product..." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close="addModal">Cancel</button>
+          <button type="submit" class="btn-primary">Add product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Update Product -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">PRODUCT EDITOR</p>
+          <h2 class="modal-title">Update product</h2>
+        </div>
+        <button class="modal-close" data-close="editModal">&times;</button>
+      </div>
+
+      <form id="editProductForm" class="modal-form">
+        <input type="hidden" id="editId" />
+
+        <div class="form-group">
+          <label for="editName">Product name</label>
+          <input type="text" id="editName" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPrice">Price (USD)</label>
+            <input type="number" step="0.01" id="editPrice" required />
+          </div>
+          <div class="form-group">
+            <label for="editCategory">Category</label>
+            <select id="editCategory">
+              <option value="men's clothing">men's clothing</option>
+              <option value="women's clothing">women's clothing</option>
+              <option value="electronics">electronics</option>
+              <option value="jewelery">jewelery</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editImage">Image URL</label>
+          <input type="text" id="editImage" placeholder="https://..." />
+        </div>
+
+        <div class="form-group">
+          <label for="editDesc">Description</label>
+          <textarea id="editDesc" rows="3" required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close="editModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
